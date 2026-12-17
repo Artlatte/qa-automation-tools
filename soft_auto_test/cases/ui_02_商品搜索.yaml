@@ -1,0 +1,27 @@
+name: 商品搜索与空结果提示
+type: ui
+description: 登录后按关键字搜索商品，校验结果数量与商品名；搜索无结果时展示空态并隐藏商品列表
+tags: [搜索, 冒烟, UI]
+steps:
+  - goto: "/"
+  - fill: ["#username", "admin"]
+  - fill: ["#password", "admin123"]
+  - click: "#btn-login"
+  - expect_text: ["#user-name", "admin"]
+  - expect_text: ["#product-count", "共 6 件"]
+  - fill: ["#search-input", "星能"]
+  - click: "#btn-search"
+  - expect_text: ["#product-count", "共 1 件"]
+  - expect_text: [".product-name", "星能机械键盘"]
+  - expect_visible: "[data-id='1'] .btn-add"
+  - screenshot: "搜索星能结果"
+  - fill: ["#search-input", "不存在的商品"]
+  - click: "#btn-search"
+  - expect_text: ["#product-count", "共 0 件"]
+  - expect_visible: "#search-empty"
+  - expect_hidden: "#product-grid"
+  - screenshot: "搜索无结果空态"
+  - fill: ["#search-input", ""]
+  - click: "#btn-search"
+  - expect_text: ["#product-count", "共 6 件"]
+  - expect_visible: "[data-id='6'] .btn-add"

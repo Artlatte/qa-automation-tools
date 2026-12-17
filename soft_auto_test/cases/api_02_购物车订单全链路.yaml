@@ -1,0 +1,90 @@
+name: 购物车与订单全链路接口
+type: api
+description: 覆盖登录、加购、累加、修改数量、金额计算、创建订单、订单查询、购物车自动清空，并用 SQL 直接校验订单主表、订单明细与购物车落库数据
+tags: [接口, 下单, 数据库, API]
+steps:
+  - name: 登录并保存 Token
+    request: {method: POST, url: /api/login, json: {username: admin, password: admin123}}
+    assert_status: 200
+    save: {token: "$.token"}
+  - name: 加购星能机械键盘 ×1
+    request:
+      method: POST
+      url: /api/cart/items
+      headers: {Authorization: "Bearer ${token}"}
+      json: {productId: 1, qty: 1}
+    assert_status: 200
+    assert_json: {"$.count": 1, "$.total": 299.0, "$.items[0].name": "星能机械键盘"}
+  - name: 再加购云感无线鼠标 ×2
+    request:
+      method: POST
+      url: /api/cart/items
+      headers: {Authorization: "Bearer ${token}"}
+      json: {productId: 2, qty: 2}
+    assert_status: 200
+    assert_json: {"$.count": 3, "$.total": 557.0, "$.items[1].name": "云感无线鼠标", "$.items[1].subtotal": 258.0}
+  - name: 修改键盘数量为 2
+    request:
+      method: PUT
+      url: /api/cart/items/1
+      headers: {Authorization: "Bearer ${token}"}
+      json: {qty: 2}
+    assert_status: 200
+    assert_json: {"$.count": 4, "$.total": 856.0, "$.items[0].qty": 2, "$.items[0].subtotal": 598.0}
+  - name: 缺少收货人提交订单返回 400
+    request:
+      method: POST
+      url: /api/orders
+      headers: {Authorization: "Bearer ${token}"}
+      json: {receiver: "", phone: "13800138000", address: "星云市高新区测试路 1 号"}
+    assert_status: 400
+    assert_json: {"$.error": "收货人不能为空"}
+  - name: 使用合法收货信息创建订单
+    request:
+      method: POST
+      url: /api/orders
+      headers: {Authorization: "Bearer ${token}"}
+      json: {receiver: 测试用户, phone: "13800138000", address: 星云市高新区测试路 1 号}
+    assert_status: 201
+    assert_json:
+      "$.status": 已支付
+      "$.total": 856.0
+      "$.receiver": 测试用户
+      "$.items[0].qty": 2
+    save: {order_id: "$.id"}
+  - name: 数据库校验：订单主表已落库
+    db:
+      sql: "SELECT username, receiver, total, status FROM orders WHERE id = ?"
+      params: ["${order_id}"]
+    assert_row: {username: admin, receiver: 测试用户, total: 856.0, status: 已支付}
+  - name: 数据库校验：订单明细两行且金额正确
+    db:
+      sql: "SELECT name, qty, subtotal FROM order_items WHERE order_id = ? ORDER BY product_id"
+      params: ["${order_id}"]
+    assert_rows:
+      - {name: 星能机械键盘, qty: 2, subtotal: 598.0}
+      - {name: 云感无线鼠标, qty: 2, subtotal: 258.0}
+  - name: 下单后购物车自动清空
+    request:
+      method: GET
+      url: /api/cart
+      headers: {Authorization: "Bearer ${token}"}
+    assert_status: 200
+    assert_json: {"$.count": 0, "$.total": 0}
+  - name: 数据库校验：购物车明细已清零
+    db:
+      sql: "SELECT COUNT(*) AS cnt FROM cart_items WHERE username = ?"
+      params: [admin]
+    assert_row: {cnt: 0}
+  - name: 按订单号查询订单详情
+    request:
+      method: GET
+      url: /api/orders/${order_id}
+      headers: {Authorization: "Bearer ${token}"}
+    assert_status: 200
+    assert_json:
+      "$.id": "${order_id}"
+      "$.receiver": 测试用户
+      "$.phone": "13800138000"
+      "$.status": 已支付
+      "$.items[1].name": 云感无线鼠标

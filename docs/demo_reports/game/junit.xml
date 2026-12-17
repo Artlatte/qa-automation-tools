@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="5" failures="0" errors="0" skipped="0" time="11.488">
+  <testsuite name="GameAutoTest" tests="5" failures="0" errors="0" skipped="0" time="11.488" timestamp="2026-12-16 15:40:03">
+    <testcase classname="GameAutoTest" name="新手引导主流程" time="1.362">
+      <system-out>
+1. [PASS] 
+2. [PASS] 
+3. [PASS] 
+4. [PASS] 
+5. [PASS] 
+6. [PASS] 
+7. [PASS] 
+8. [PASS] 
+      </system-out>
+    </testcase>
+    <testcase classname="GameAutoTest" name="背包使用道具主流程" time="2.866">
+      <system-out>
+1. [PASS] 
+2. [PASS] 
+3. [PASS] 
+4. [PASS] 
+5. [PASS] 
+6. [PASS] 
+7. [PASS] 
+8. [PASS] 
+9. [PASS] 
+10. [PASS] 
+11. [PASS] 
+12. [PASS] 
+13. [PASS] 
+14. [PASS] 
+15. [PASS] 
+16. [PASS] 
+      </system-out>
+    </testcase>
+    <testcase classname="GameAutoTest" name="商城购买礼包主流程" time="2.415">
+      <system-out>
+1. [PASS] 
+2. [PASS] 
+3. [PASS] 
+4. [PASS] 
+5. [PASS] 
+6. [PASS] 
+7. [PASS] 
+8. [PASS] 
+9. [PASS] 
+10. [PASS] 
+11. [PASS] 
+12. [PASS] 
+13. [PASS] 
+      </system-out>
+    </testcase>
+    <testcase classname="GameAutoTest" name="登录页流转与反向校验" time="0.893">
+      <system-out>
+1. [PASS] 
+2. [PASS] 
+3. [PASS] 
+4. [PASS] 
+5. [PASS] 
+6. [PASS] 
+7. [PASS] 
+      </system-out>
+    </testcase>
+    <testcase classname="GameAutoTest" name="返回键与取消操作校验" time="3.929">
+      <system-out>
+1. [PASS] 
+2. [PASS] 
+3. [PASS] 
+4. [PASS] 
+5. [PASS] 
+6. [PASS] 
+7. [PASS] 
+8. [PASS] 
+9. [PASS] 
+10. [PASS] 
+11. [PASS] 
+12. [PASS] 
+13. [PASS] 
+14. [PASS] 
+15. [PASS] 
+16. [PASS] 
+17. [PASS] 
+      </system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

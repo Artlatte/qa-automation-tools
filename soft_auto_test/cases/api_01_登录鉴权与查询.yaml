@@ -1,0 +1,52 @@
+name: 登录鉴权与商品查询接口
+type: api
+description: 校验登录成功/失败、Token 鉴权拦截、商品关键字检索与不存在订单的 404 处理
+tags: [接口, 鉴权, API]
+steps:
+  - name: 错误密码登录返回 401
+    request:
+      method: POST
+      url: /api/login
+      json: {username: admin, password: wrong-password}
+    assert_status: 401
+    assert_json: {"$.error": "用户名或密码错误"}
+  - name: 缺少密码登录返回 400
+    request:
+      method: POST
+      url: /api/login
+      json: {username: admin}
+    assert_status: 400
+    assert_json: {"$.error": "请输入用户名和密码"}
+  - name: 正确账号登录并保存 Token
+    request:
+      method: POST
+      url: /api/login
+      json: {username: admin, password: admin123}
+    assert_status: 200
+    assert_json: {"$.username": "admin", "$.nickname": "测试管理员"}
+    save: {token: "$.token"}
+  - name: 未携带 Token 访问购物车被拒绝
+    request: {method: GET, url: /api/cart}
+    assert_status: 401
+    assert_json: {"$.error": "未登录或登录已过期"}
+  - name: 携带 Token 查询空购物车
+    request:
+      method: GET
+      url: /api/cart
+      headers: {Authorization: "Bearer ${token}"}
+    assert_status: 200
+    assert_json: {"$.count": 0, "$.total": 0, "$.items": []}
+  - name: 按关键字「星能」查询商品
+    request:
+      method: GET
+      url: /api/products
+      params: {keyword: 星能}
+    assert_status: 200
+    assert_json: {"$.total": 1, "$.items[0].name": "星能机械键盘", "$.items[0].price": 299.0}
+  - name: 查询不存在的订单返回 404
+    request:
+      method: GET
+      url: /api/orders/XY-NOT-EXIST
+      headers: {Authorization: "Bearer ${token}"}
+    assert_status: 404
+    assert_json: {"$.error": "订单不存在"}

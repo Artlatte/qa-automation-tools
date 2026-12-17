@@ -1,0 +1,51 @@
+name: 背包使用道具主流程
+description: 主城进入背包，打开「星能药剂」详情并确认使用，校验成功提示与按钮状态
+app: com.demo.starlight
+tags: [核心功能, 背包]
+steps:
+  - action: launch
+  - action: wait_image
+    image: btn_start.png
+    desc: 等待登录页加载完成
+  - action: click_image
+    image: btn_start.png
+    desc: 点击「开始游戏」
+  - action: wait_image
+    image: btn_skip_guide.png
+    desc: 等待新手引导出现
+  - action: click_image
+    image: btn_skip_guide.png
+    desc: 跳过引导
+  - action: wait_image
+    image: nav_backpack.png
+    desc: 主城导航栏加载完成
+  - action: click_image
+    image: nav_backpack.png
+    desc: 点击底部导航「背包」
+  - action: assert_image
+    image: title_backpack.png
+    desc: 背包界面标题展示正确
+  - action: click_image
+    image: item_potion.png
+    desc: 点击道具「星能药剂」
+  - action: wait_image
+    image: btn_use.png
+    timeout: 4
+    desc: 道具详情弹层出现「使用」按钮
+  - action: click_image
+    image: btn_use.png
+    desc: 点击「使用」
+  - action: wait_image
+    image: btn_confirm_use.png
+    desc: 等待使用确认弹窗
+  - action: click_image
+    image: btn_confirm_use.png
+    desc: 点击「确认」
+  - action: assert_image
+    image: toast_used.png
+    desc: 校验「使用成功 · 星能药剂 -1」Toast
+  - action: assert_not_image
+    image: btn_confirm_use.png
+    desc: 确认弹窗已关闭
+  - action: screenshot
+    name: 使用道具后背包

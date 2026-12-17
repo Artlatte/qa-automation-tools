@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>接口压测报告 | SoftAutoTest</title>
+<style>:root{--accent:#4338ca;--accent-2:#22d3ee}
+
+:root{
+  --accent:#6d5efc; --accent-2:#22d3ee; --ink:#0f172a; --muted:#64748b; --subtle:#94a3b8;
+  --line:#e3e8f2; --bg:#f2f5fb; --card:#ffffff; --ok:#10b981; --bad:#ef4444; --warn:#f59e0b;
+  --ok-bg:#ecfdf5; --bad-bg:#fef2f2; --warn-bg:#fffbeb; --code:#0b1220;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:34px 38px 30px;color:#fff;background:radial-gradient(900px 340px at 88% -20%,rgba(255,255,255,.22),transparent 60%),linear-gradient(135deg,#090e24 0%,#161a44 46%,var(--accent) 130%);box-shadow:0 22px 45px -28px rgba(15,23,42,.65)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1px);background-size:22px 22px;opacity:.32;-webkit-mask-image:linear-gradient(115deg,#000,transparent 72%);mask-image:linear-gradient(115deg,#000,transparent 72%)}
+.hero:after{content:"";position:absolute;width:320px;height:320px;right:-90px;top:-130px;border-radius:50%;background:radial-gradient(circle,var(--accent-2),transparent 68%);opacity:.35;filter:blur(8px)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:700}
+.hero h1{font-size:30px;line-height:1.28;margin:8px 0 8px;letter-spacing:.01em;font-weight:800}
+.hero .sub{color:rgba(255,255,255,.82);font-size:14px;max-width:840px;margin:0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:12px;color:#eef2ff}
+.hero .meta b{font-weight:600;color:#fff}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;box-shadow:0 10px 24px -22px rgba(15,23,42,.35);overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--accent))}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:26px;font-weight:800;line-height:1.3;margin-top:2px;color:var(--c,var(--ink));letter-spacing:.01em}
+.stat .d{font-size:11px;color:var(--subtle);margin-top:1px}
+.stat.ok{--c:var(--ok)} .stat.bad{--c:var(--bad)} .stat.warn{--c:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px -26px rgba(15,23,42,.4);margin-top:18px;overflow:hidden}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-h h2{font-size:17px;margin:0;font-weight:800;letter-spacing:.01em}
+.card-h .hint{font-size:12px;color:var(--muted)}
+.card-b{padding:20px 22px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:#047857}
+.pill.bad{background:var(--bad-bg);color:#b91c1c}
+.pill.skip{background:#f1f5f9;color:#64748b}
+.pill.warn{background:var(--warn-bg);color:#b45309}
+.pill.info{background:#eef2ff;color:#4338ca}
+.tag{display:inline-flex;align-items:center;padding:1px 8px;border-radius:6px;background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;margin-right:5px}
+.tag.ui{background:#e0f2fe;color:#0369a1}.tag.api{background:#fef3c7;color:#92400e}
+.muted{color:var(--muted)} .subtle{color:var(--subtle)}
+.mono{font-family:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace}
+.footer{text-align:center;color:var(--subtle);font-size:12px;margin-top:28px;line-height:1.8}
+.lightbox{position:fixed;inset:0;background:rgba(2,6,23,.86);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:99;padding:28px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:92vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55);background:#fff}
+.lightbox .x{position:fixed;right:22px;top:16px;color:#fff;font-size:30px;line-height:1;opacity:.8;font-family:Arial,sans-serif}
+[data-zoom]{cursor:zoom-in}
+@media (max-width:720px){.hero{padding:24px 22px}.hero h1{font-size:23px}.wrap{padding:16px 12px 40px}.card-b{padding:14px}}
+@media print{body{background:#fff}.hero{box-shadow:none}.lightbox{display:none!important}}
+
+
+.verdict{display:flex;gap:14px;align-items:center;padding:18px 22px;border-radius:18px;margin-top:18px;border:1px solid var(--line);background:#fff}
+.verdict .icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
+.verdict h3{margin:0;font-size:17px}.verdict p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.verdict.ok .icon{background:#d1fae5;color:#047857}.verdict.warn .icon{background:#fef3c7;color:#b45309}.verdict.bad .icon{background:#fee2e2;color:#b91c1c}
+.findings{margin-top:16px}
+.finding{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);margin-top:8px;font-size:13px}
+.finding .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.finding.ok .dot{background:#10b981}.finding.warn .dot{background:#f59e0b}.finding.bad .dot{background:#ef4444}.finding.info .dot{background:#94a3b8}
+.finding.warn{background:#fffbeb;border-color:#fde68a}.finding.bad{background:#fef2f2;border-color:#fecaca}
+.charts{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:18px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px 10px;box-shadow:0 10px 24px -24px rgba(15,23,42,.35)}
+.chart-t{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px;margin-bottom:4px}
+.chart-t em{font-style:normal;color:var(--subtle);font-weight:500;font-size:11.5px}
+.svg-chart{width:100%;height:auto;display:block}
+.svg-chart .ax{font-size:11px;fill:#94a3b8}
+.lat-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.lat-row{display:grid;grid-template-columns:46px 1fr 74px;gap:8px;align-items:center;font-size:12px}
+.lat-row .k{color:var(--muted);font-weight:600}
+.lat-row .track{height:12px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.lat-row .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#22d3ee)}
+.lat-row.mx .track i{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.lat-row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+table.lt{width:100%;border-collapse:collapse;font-size:12.5px}
+table.lt th{text-align:right;font-weight:600;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);font-size:11.5px}
+table.lt td{text-align:right;padding:6px 12px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+table.lt th:first-child,table.lt td:first-child{text-align:left}
+pre.err{margin:0;background:#0b1220;color:#cbd5e1;border-radius:12px;padding:12px 14px;font-family:"Cascadia Code",Consolas,monospace;font-size:11.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+@media (max-width:760px){.charts{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero" style="background:radial-gradient(900px 340px at 88% -20%,rgba(255,255,255,.22),transparent 60%),linear-gradient(135deg,#111827 0%,#312e81 48%,#0e7490 135%)">
+    <div class="eyebrow">API LOAD TEST REPORT</div>
+    <h1>接口压测报告 <span style="font-weight:500;opacity:.65;font-size:18px">· GET http://127.0.0.1:3577/api/products</span></h1>
+    <p class="sub">固定并发 + 固定时长压测，统计吞吐（QPS）、成功率、平均与 P50/P90/P95/P99 响应时间，并输出逐秒时间线、状态码分布与错误样本。</p>
+    <div class="meta"><span><b>目标接口</b> GET http://127.0.0.1:3577/api/products</span><span><b>并发数</b> 20</span><span><b>计划时长</b> 10 s</span><span><b>单请求超时</b> 5 s</span><span><b>开始时间</b> 2026-12-16 15:40:41</span></div>
+  </header>
+  <section class="summary"><div class="stat "><div class="k">总请求数</div><div class="v">7271</div><div class="d">并发 20 · 持续 10.09s</div></div><div class="stat ok"><div class="k">成功率</div><div class="v">100.00%</div><div class="d">成功 7271 / 失败 0</div></div><div class="stat "><div class="k">平均 QPS</div><div class="v">720.6</div><div class="d">请求 / 秒</div></div><div class="stat "><div class="k">平均响应</div><div class="v">27.5 ms</div><div class="d">最小 13.8 / 最大 60.4 ms</div></div><div class="stat ok"><div class="k">P95 响应</div><div class="v">31.0 ms</div><div class="d">95% 请求不超过该值</div></div><div class="stat "><div class="k">P99 响应</div><div class="v">36.8 ms</div><div class="d">长尾延迟</div></div><div class="stat ok"><div class="k">错误率</div><div class="v">0.0%</div><div class="d">阈值 ≤ 5%</div></div></section>
+  <div class="verdict ok"><div class="icon">✓</div><div><h3>压测结果良好</h3><p>接口在本次并发与时长下保持稳定，无错误且延迟处于合理区间。</p></div></div>
+  <div class="findings"><div class="finding ok"><span class="dot"></span><span>全部 7271 个请求成功（2xx/3xx），无错误。</span></div><div class="finding ok"><span class="dot"></span><span>响应时间表现良好：平均 27.5 ms，P95 31.0 ms，P99 36.8 ms。</span></div><div class="finding info"><span class="dot"></span><span>并发 20，实际持续 10.09s，平均吞吐 720.6 req/s；耗时最长请求 60.4 ms。</span></div></div>
+  <div class="charts">
+    <div class="chart"><div class="chart-t"><span>每秒吞吐量（成功 / 失败）</span><em>req/s</em></div><svg viewBox="0 0 1000 240" class="svg-chart" role="img" aria-label="每秒吞吐量"><line x1="50" y1="208.0" x2="984" y2="208.0" stroke="#e8edf5" stroke-width="1"/><text x="42" y="212.0" text-anchor="end" class="ax">0</text><line x1="50" y1="160.5" x2="984" y2="160.5" stroke="#e8edf5" stroke-width="1"/><text x="42" y="164.5" text-anchor="end" class="ax">187</text><line x1="50" y1="113.0" x2="984" y2="113.0" stroke="#e8edf5" stroke-width="1"/><text x="42" y="117.0" text-anchor="end" class="ax">374</text><line x1="50" y1="65.5" x2="984" y2="65.5" stroke="#e8edf5" stroke-width="1"/><text x="42" y="69.5" text-anchor="end" class="ax">561</text><line x1="50" y1="18.0" x2="984" y2="18.0" stroke="#e8edf5" stroke-width="1"/><text x="42" y="22.0" text-anchor="end" class="ax">748</text><rect x="67.7" y="18.5" width="57.9" height="189.5" rx="3" fill="#6366f1"/><text x="96.7" y="230" text-anchor="middle" class="ax">0s</text><rect x="161.1" y="33.5" width="57.9" height="174.5" rx="3" fill="#6366f1"/><rect x="254.5" y="24.4" width="57.9" height="183.6" rx="3" fill="#6366f1"/><text x="283.5" y="230" text-anchor="middle" class="ax">2s</text><rect x="347.9" y="23.6" width="57.9" height="184.4" rx="3" fill="#6366f1"/><rect x="441.3" y="24.1" width="57.9" height="183.9" rx="3" fill="#6366f1"/><text x="470.3" y="230" text-anchor="middle" class="ax">4s</text><rect x="534.7" y="18.8" width="57.9" height="189.2" rx="3" fill="#6366f1"/><rect x="628.1" y="21.0" width="57.9" height="187.0" rx="3" fill="#6366f1"/><text x="657.1" y="230" text-anchor="middle" class="ax">6s</text><rect x="721.5" y="23.8" width="57.9" height="184.2" rx="3" fill="#6366f1"/><rect x="814.9" y="23.1" width="57.9" height="184.9" rx="3" fill="#6366f1"/><text x="843.9" y="230" text-anchor="middle" class="ax">8s</text><rect x="908.3" y="22.3" width="57.9" height="185.7" rx="3" fill="#6366f1"/><text x="937.3" y="230" text-anchor="middle" class="ax">9s</text><rect x="768" y="8" width="10" height="10" rx="2" fill="#6366f1"/><text x="784" y="17" class="ax">成功请求</text><rect x="864" y="8" width="10" height="10" rx="2" fill="#ef4444"/><text x="880" y="17" class="ax">失败请求</text></svg></div>
+    <div class="chart"><div class="chart-t"><span>响应时间分位分布</span><em>ms</em></div><div class="lat-list"><div class="lat-row "><span class="k">P50</span><div class="track"><i style="width:45.4%"></i></div><span class="v">27.4 ms</span></div><div class="lat-row "><span class="k">P90</span><div class="track"><i style="width:49.7%"></i></div><span class="v">30.0 ms</span></div><div class="lat-row "><span class="k">P95</span><div class="track"><i style="width:51.3%"></i></div><span class="v">31.0 ms</span></div><div class="lat-row "><span class="k">P99</span><div class="track"><i style="width:60.9%"></i></div><span class="v">36.8 ms</span></div><div class="lat-row mx"><span class="k">Max</span><div class="track"><i style="width:100.0%"></i></div><span class="v">60.4 ms</span></div></div>
+      <div style="margin-top:14px;font-size:12px;color:#64748b">状态码分布</div><div style="margin-top:8px"><span class="tag">200 × 7271</span></div></div>
+  </div>
+  
+<section class="card">
+  <div class="card-h"><h2>逐秒时间线</h2><span class="hint">共 10 秒 · 每秒请求数即该秒吞吐</span></div>
+  <div class="card-b" style="padding-top:6px;overflow-x:auto">
+    <table class="lt"><thead><tr><th>时间</th><th>总请求</th><th>成功</th><th>失败</th><th>平均响应 (ms)</th><th>吞吐 (req/s)</th></tr></thead>
+    <tbody><tr><td>0s</td><td>746</td><td>746</td><td>0</td><td>26.3</td><td>746</td></tr><tr><td>1s</td><td>687</td><td>687</td><td>0</td><td>29.1</td><td>687</td></tr><tr><td>2s</td><td>723</td><td>723</td><td>0</td><td>27.7</td><td>723</td></tr><tr><td>3s</td><td>726</td><td>726</td><td>0</td><td>27.6</td><td>726</td></tr><tr><td>4s</td><td>724</td><td>724</td><td>0</td><td>27.6</td><td>724</td></tr><tr><td>5s</td><td>745</td><td>745</td><td>0</td><td>26.8</td><td>745</td></tr><tr><td>6s</td><td>736</td><td>736</td><td>0</td><td>27.3</td><td>736</td></tr><tr><td>7s</td><td>725</td><td>725</td><td>0</td><td>27.6</td><td>725</td></tr><tr><td>8s</td><td>728</td><td>728</td><td>0</td><td>27.4</td><td>728</td></tr><tr><td>9s</td><td>731</td><td>731</td><td>0</td><td>28.1</td><td>731</td></tr></tbody></table>
+  </div>
+</section>
+  
+  <div class="footer">由 SoftAutoTest v1.1 压测模块生成 · 2026-12-16 15:40:51</div>
+</div>
+<div class="lightbox" id="lightbox"><span class="x">×</span><img alt="预览"></div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'); if(!lb) return;
+  var img=lb.querySelector('img');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-zoom]');
+    if(t){ img.src=t.getAttribute('data-zoom')||t.getAttribute('src'); lb.classList.add('open'); }
+    else if(e.target===lb||e.target.classList.contains('x')){ lb.classList.remove('open'); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>

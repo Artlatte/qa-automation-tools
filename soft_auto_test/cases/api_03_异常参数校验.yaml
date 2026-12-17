@@ -1,0 +1,80 @@
+name: 购物车与下单异常参数校验
+type: api
+description: 验证不存在商品、非法数量、空购物车下单、手机号与地址校验、修改数量为 0 被拒、删除购物车商品等异常分支
+tags: [接口, 异常流程, API]
+steps:
+  - name: 登录并保存 Token
+    request: {method: POST, url: /api/login, json: {username: tester, password: "123456"}}
+    assert_status: 200
+    save: {token: "$.token"}
+  - name: 加购不存在的商品返回 404
+    request:
+      method: POST
+      url: /api/cart/items
+      headers: {Authorization: "Bearer ${token}"}
+      json: {productId: 999, qty: 1}
+    assert_status: 404
+    assert_json: {"$.error": "商品不存在"}
+  - name: 加购数量为 0 返回 400
+    request:
+      method: POST
+      url: /api/cart/items
+      headers: {Authorization: "Bearer ${token}"}
+      json: {productId: 1, qty: 0}
+    assert_status: 400
+    assert_json: {"$.error": "数量必须大于 0"}
+  - name: 空购物车提交订单返回 400
+    request:
+      method: POST
+      url: /api/orders
+      headers: {Authorization: "Bearer ${token}"}
+      json: {receiver: 测试员, phone: "13800138000", address: 星云市高新区测试路 1 号}
+    assert_status: 400
+    assert_json: {"$.error": "购物车为空，无法提交订单"}
+  - name: 加购数量 100 超过单件上限被拒
+    request:
+      method: POST
+      url: /api/cart/items
+      headers: {Authorization: "Bearer ${token}"}
+      json: {productId: 5, qty: 100}
+    assert_status: 400
+    assert_json: {"$.error": "单件商品数量不能超过 99"}
+  - name: 正常加购星云桌面氛围灯 ×1
+    request:
+      method: POST
+      url: /api/cart/items
+      headers: {Authorization: "Bearer ${token}"}
+      json: {productId: 5, qty: 1}
+    assert_status: 200
+    assert_json: {"$.count": 1, "$.total": 89.0}
+  - name: 手机号格式错误提交订单返回 400
+    request:
+      method: POST
+      url: /api/orders
+      headers: {Authorization: "Bearer ${token}"}
+      json: {receiver: 测试员, phone: "12345", address: 星云市高新区测试路 1 号}
+    assert_status: 400
+    assert_json: {"$.error": "请输入正确的 11 位手机号"}
+  - name: 收货地址过短提交订单返回 400
+    request:
+      method: POST
+      url: /api/orders
+      headers: {Authorization: "Bearer ${token}"}
+      json: {receiver: 测试员, phone: "13800138000", address: "星云"}
+    assert_status: 400
+    assert_json: {"$.error": "收货地址至少 5 个字"}
+  - name: 修改购物车数量为 0 被拒绝
+    request:
+      method: PUT
+      url: /api/cart/items/5
+      headers: {Authorization: "Bearer ${token}"}
+      json: {qty: 0}
+    assert_status: 400
+    assert_json: {"$.error": "数量必须大于 0"}
+  - name: 从购物车移除商品后数量清零
+    request:
+      method: DELETE
+      url: /api/cart/items/5
+      headers: {Authorization: "Bearer ${token}"}
+    assert_status: 200
+    assert_json: {"$.count": 0, "$.total": 0}

@@ -1,0 +1,41 @@
+name: 商城购买礼包主流程
+description: 进入商城购买「星辉礼包」，校验购买成功 Toast、商城标题与货币扣减后的界面
+app: com.demo.starlight
+tags: [核心功能, 商城, 充值]
+steps:
+  - action: launch
+  - action: wait_image
+    image: btn_start.png
+    desc: 等待登录页加载完成
+  - action: click_image
+    image: btn_start.png
+    desc: 点击「开始游戏」
+  - action: wait_image
+    image: btn_skip_guide.png
+    desc: 等待新手引导出现
+  - action: click_image
+    image: btn_skip_guide.png
+    desc: 跳过引导
+  - action: wait_image
+    image: nav_shop.png
+    desc: 主城导航栏加载完成
+  - action: click_image
+    image: nav_shop.png
+    desc: 点击底部导航「商城」
+  - action: assert_image
+    image: title_shop.png
+    desc: 商城界面标题展示正确
+  - action: click_image
+    image: btn_buy.png
+    desc: 点击「星辉礼包」的购买按钮
+  - action: wait_image
+    image: btn_confirm_buy.png
+    desc: 等待购买确认弹窗
+  - action: click_image
+    image: btn_confirm_buy.png
+    desc: 点击「确认购买」
+  - action: assert_image
+    image: toast_bought.png
+    desc: 校验「购买成功 · 星辉礼包已放入背包」Toast
+  - action: screenshot
+    name: 购买成功后的商城

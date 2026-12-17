@@ -1,0 +1,28 @@
+name: 新手引导主流程
+description: 启动游戏，跳过新手引导进入主城，校验主城标题与底部导航入口
+app: com.demo.starlight
+tags: [冒烟, 新手引导]
+steps:
+  - action: launch
+  - action: wait_image
+    image: btn_start.png
+    timeout: 5
+    desc: 等待登录页「开始游戏」按钮出现
+  - action: click_image
+    image: btn_start.png
+    desc: 点击「开始游戏」进入新手引导
+  - action: wait_image
+    image: btn_skip_guide.png
+    desc: 等待引导对话与「跳过引导」按钮出现
+  - action: click_image
+    image: btn_skip_guide.png
+    desc: 点击「跳过引导」
+  - action: assert_image
+    image: title_lobby.png
+    desc: 进入主城「晨曦港」
+  - action: assert_image
+    image: nav_backpack.png
+    desc: 底部导航存在「背包」入口
+  - action: assert_not_image
+    image: btn_skip_guide.png
+    desc: 引导弹窗已关闭

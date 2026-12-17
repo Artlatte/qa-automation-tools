@@ -1,0 +1,713 @@
+{
+  "cases": [
+    {
+      "name": "新手引导主流程",
+      "file": "D:\\qa-automation-tools\\game_auto_test\\scripts\\01_新手引导.yaml",
+      "description": "启动游戏，跳过新手引导进入主城，校验主城标题与底部导航入口",
+      "tags": [
+        "冒烟",
+        "新手引导"
+      ],
+      "status": "PASS",
+      "duration_ms": 1362,
+      "steps": [
+        {
+          "index": 1,
+          "action": "launch",
+          "desc": "启动应用",
+          "status": "PASS",
+          "duration_ms": 418,
+          "message": "启动应用 com.demo.starlight",
+          "screenshot": "assets/c1_s01.jpg",
+          "confidence": null
+        },
+        {
+          "index": 2,
+          "action": "wait_image",
+          "desc": "等待登录页「开始游戏」按钮出现",
+          "status": "PASS",
+          "duration_ms": 48,
+          "message": "已出现 btn_start.png，置信度 1.000，位置 (100, 860)",
+          "screenshot": "assets/c1_s02.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 3,
+          "action": "click_image",
+          "desc": "点击「开始游戏」进入新手引导",
+          "status": "PASS",
+          "duration_ms": 331,
+          "message": "命中 btn_start.png，置信度 1.000，点击 (360, 928)",
+          "screenshot": "assets/c1_s03.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 4,
+          "action": "wait_image",
+          "desc": "等待引导对话与「跳过引导」按钮出现",
+          "status": "PASS",
+          "duration_ms": 58,
+          "message": "已出现 btn_skip_guide.png，置信度 1.000，位置 (480, 998)",
+          "screenshot": "assets/c1_s04.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 5,
+          "action": "click_image",
+          "desc": "点击「跳过引导」",
+          "status": "PASS",
+          "duration_ms": 338,
+          "message": "命中 btn_skip_guide.png，置信度 1.000，点击 (568, 1030)",
+          "screenshot": "assets/c1_s05.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 6,
+          "action": "assert_image",
+          "desc": "进入主城「晨曦港」",
+          "status": "PASS",
+          "duration_ms": 60,
+          "message": "title_lobby.png 存在，置信度 1.000",
+          "screenshot": "assets/c1_s06.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 7,
+          "action": "assert_image",
+          "desc": "底部导航存在「背包」入口",
+          "status": "PASS",
+          "duration_ms": 58,
+          "message": "nav_backpack.png 存在，置信度 1.000",
+          "screenshot": "assets/c1_s07.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 8,
+          "action": "assert_not_image",
+          "desc": "引导弹窗已关闭",
+          "status": "PASS",
+          "duration_ms": 46,
+          "message": "btn_skip_guide.png 不存在（最高置信度 0.407）",
+          "screenshot": "assets/c1_s08.jpg",
+          "confidence": 0.407
+        }
+      ],
+      "error": "",
+      "started_at": "2026-12-16 15:40:03"
+    },
+    {
+      "name": "背包使用道具主流程",
+      "file": "D:\\qa-automation-tools\\game_auto_test\\scripts\\02_背包使用道具.yaml",
+      "description": "主城进入背包，打开「星能药剂」详情并确认使用，校验成功提示与按钮状态",
+      "tags": [
+        "核心功能",
+        "背包"
+      ],
+      "status": "PASS",
+      "duration_ms": 2866,
+      "steps": [
+        {
+          "index": 1,
+          "action": "launch",
+          "desc": "启动应用",
+          "status": "PASS",
+          "duration_ms": 366,
+          "message": "启动应用 com.demo.starlight",
+          "screenshot": "assets/c2_s01.jpg",
+          "confidence": null
+        },
+        {
+          "index": 2,
+          "action": "wait_image",
+          "desc": "等待登录页加载完成",
+          "status": "PASS",
+          "duration_ms": 47,
+          "message": "已出现 btn_start.png，置信度 1.000，位置 (100, 860)",
+          "screenshot": "assets/c2_s02.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 3,
+          "action": "click_image",
+          "desc": "点击「开始游戏」",
+          "status": "PASS",
+          "duration_ms": 333,
+          "message": "命中 btn_start.png，置信度 1.000，点击 (360, 928)",
+          "screenshot": "assets/c2_s03.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 4,
+          "action": "wait_image",
+          "desc": "等待新手引导出现",
+          "status": "PASS",
+          "duration_ms": 46,
+          "message": "已出现 btn_skip_guide.png，置信度 1.000，位置 (480, 998)",
+          "screenshot": "assets/c2_s04.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 5,
+          "action": "click_image",
+          "desc": "跳过引导",
+          "status": "PASS",
+          "duration_ms": 334,
+          "message": "命中 btn_skip_guide.png，置信度 1.000，点击 (568, 1030)",
+          "screenshot": "assets/c2_s05.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 6,
+          "action": "wait_image",
+          "desc": "主城导航栏加载完成",
+          "status": "PASS",
+          "duration_ms": 65,
+          "message": "已出现 nav_backpack.png，置信度 1.000，位置 (284, 1130)",
+          "screenshot": "assets/c2_s06.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 7,
+          "action": "click_image",
+          "desc": "点击底部导航「背包」",
+          "status": "PASS",
+          "duration_ms": 336,
+          "message": "命中 nav_backpack.png，置信度 1.000，点击 (360, 1205)",
+          "screenshot": "assets/c2_s07.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 8,
+          "action": "assert_image",
+          "desc": "背包界面标题展示正确",
+          "status": "PASS",
+          "duration_ms": 59,
+          "message": "title_backpack.png 存在，置信度 1.000",
+          "screenshot": "assets/c2_s08.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 9,
+          "action": "click_image",
+          "desc": "点击道具「星能药剂」",
+          "status": "PASS",
+          "duration_ms": 347,
+          "message": "命中 item_potion.png，置信度 1.000，点击 (192, 329)",
+          "screenshot": "assets/c2_s09.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 10,
+          "action": "wait_image",
+          "desc": "道具详情弹层出现「使用」按钮",
+          "status": "PASS",
+          "duration_ms": 59,
+          "message": "已出现 btn_use.png，置信度 1.000，位置 (374, 1086)",
+          "screenshot": "assets/c2_s10.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 11,
+          "action": "click_image",
+          "desc": "点击「使用」",
+          "status": "PASS",
+          "duration_ms": 330,
+          "message": "命中 btn_use.png，置信度 1.000，点击 (524, 1148)",
+          "screenshot": "assets/c2_s11.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 12,
+          "action": "wait_image",
+          "desc": "等待使用确认弹窗",
+          "status": "PASS",
+          "duration_ms": 60,
+          "message": "已出现 btn_confirm_use.png，置信度 1.000，位置 (106, 766)",
+          "screenshot": "assets/c2_s12.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 13,
+          "action": "click_image",
+          "desc": "点击「确认」",
+          "status": "PASS",
+          "duration_ms": 343,
+          "message": "命中 btn_confirm_use.png，置信度 1.000，点击 (230, 820)",
+          "screenshot": "assets/c2_s13.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 14,
+          "action": "assert_image",
+          "desc": "校验「使用成功 · 星能药剂 -1」Toast",
+          "status": "PASS",
+          "duration_ms": 64,
+          "message": "toast_used.png 存在，置信度 1.000",
+          "screenshot": "assets/c2_s14.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 15,
+          "action": "assert_not_image",
+          "desc": "确认弹窗已关闭",
+          "status": "PASS",
+          "duration_ms": 54,
+          "message": "btn_confirm_use.png 不存在（最高置信度 0.533）",
+          "screenshot": "assets/c2_s15.jpg",
+          "confidence": 0.533
+        },
+        {
+          "index": 16,
+          "action": "screenshot",
+          "desc": "保存截图 使用道具后背包",
+          "status": "PASS",
+          "duration_ms": 13,
+          "message": "已保存截图：使用道具后背包",
+          "screenshot": "assets/c2_s16_shot.jpg",
+          "confidence": null
+        }
+      ],
+      "error": "",
+      "started_at": "2026-12-16 15:40:04"
+    },
+    {
+      "name": "商城购买礼包主流程",
+      "file": "D:\\qa-automation-tools\\game_auto_test\\scripts\\03_商城购买礼包.yaml",
+      "description": "进入商城购买「星辉礼包」，校验购买成功 Toast、商城标题与货币扣减后的界面",
+      "tags": [
+        "核心功能",
+        "商城",
+        "充值"
+      ],
+      "status": "PASS",
+      "duration_ms": 2415,
+      "steps": [
+        {
+          "index": 1,
+          "action": "launch",
+          "desc": "启动应用",
+          "status": "PASS",
+          "duration_ms": 377,
+          "message": "启动应用 com.demo.starlight",
+          "screenshot": "assets/c3_s01.jpg",
+          "confidence": null
+        },
+        {
+          "index": 2,
+          "action": "wait_image",
+          "desc": "等待登录页加载完成",
+          "status": "PASS",
+          "duration_ms": 46,
+          "message": "已出现 btn_start.png，置信度 1.000，位置 (100, 860)",
+          "screenshot": "assets/c3_s02.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 3,
+          "action": "click_image",
+          "desc": "点击「开始游戏」",
+          "status": "PASS",
+          "duration_ms": 338,
+          "message": "命中 btn_start.png，置信度 1.000，点击 (360, 928)",
+          "screenshot": "assets/c3_s03.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 4,
+          "action": "wait_image",
+          "desc": "等待新手引导出现",
+          "status": "PASS",
+          "duration_ms": 47,
+          "message": "已出现 btn_skip_guide.png，置信度 1.000，位置 (480, 998)",
+          "screenshot": "assets/c3_s04.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 5,
+          "action": "click_image",
+          "desc": "跳过引导",
+          "status": "PASS",
+          "duration_ms": 336,
+          "message": "命中 btn_skip_guide.png，置信度 1.000，点击 (568, 1030)",
+          "screenshot": "assets/c3_s05.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 6,
+          "action": "wait_image",
+          "desc": "主城导航栏加载完成",
+          "status": "PASS",
+          "duration_ms": 58,
+          "message": "已出现 nav_shop.png，置信度 1.000，位置 (428, 1130)",
+          "screenshot": "assets/c3_s06.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 7,
+          "action": "click_image",
+          "desc": "点击底部导航「商城」",
+          "status": "PASS",
+          "duration_ms": 341,
+          "message": "命中 nav_shop.png，置信度 1.000，点击 (504, 1205)",
+          "screenshot": "assets/c3_s07.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 8,
+          "action": "assert_image",
+          "desc": "商城界面标题展示正确",
+          "status": "PASS",
+          "duration_ms": 61,
+          "message": "title_shop.png 存在，置信度 1.000",
+          "screenshot": "assets/c3_s08.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 9,
+          "action": "click_image",
+          "desc": "点击「星辉礼包」的购买按钮",
+          "status": "PASS",
+          "duration_ms": 329,
+          "message": "命中 btn_buy.png，置信度 1.000，点击 (195, 665)",
+          "screenshot": "assets/c3_s09.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 10,
+          "action": "wait_image",
+          "desc": "等待购买确认弹窗",
+          "status": "PASS",
+          "duration_ms": 64,
+          "message": "已出现 btn_confirm_buy.png，置信度 1.000，位置 (106, 770)",
+          "screenshot": "assets/c3_s10.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 11,
+          "action": "click_image",
+          "desc": "点击「确认购买」",
+          "status": "PASS",
+          "duration_ms": 334,
+          "message": "命中 btn_confirm_buy.png，置信度 1.000，点击 (230, 824)",
+          "screenshot": "assets/c3_s11.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 12,
+          "action": "assert_image",
+          "desc": "校验「购买成功 · 星辉礼包已放入背包」Toast",
+          "status": "PASS",
+          "duration_ms": 51,
+          "message": "toast_bought.png 存在，置信度 1.000",
+          "screenshot": "assets/c3_s12.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 13,
+          "action": "screenshot",
+          "desc": "保存截图 购买成功后的商城",
+          "status": "PASS",
+          "duration_ms": 25,
+          "message": "已保存截图：购买成功后的商城",
+          "screenshot": "assets/c3_s13_shot.jpg",
+          "confidence": null
+        }
+      ],
+      "error": "",
+      "started_at": "2026-12-16 15:40:07"
+    },
+    {
+      "name": "登录页流转与反向校验",
+      "file": "D:\\qa-automation-tools\\game_auto_test\\scripts\\04_登录页流转校验.yaml",
+      "description": "校验登录页初始状态、点击开始后的界面切换，以及不存在的元素不会误命中",
+      "tags": [
+        "冒烟",
+        "反向校验"
+      ],
+      "status": "PASS",
+      "duration_ms": 893,
+      "steps": [
+        {
+          "index": 1,
+          "action": "launch",
+          "desc": "启动应用",
+          "status": "PASS",
+          "duration_ms": 364,
+          "message": "启动应用 com.demo.starlight",
+          "screenshot": "assets/c4_s01.jpg",
+          "confidence": null
+        },
+        {
+          "index": 2,
+          "action": "assert_image",
+          "desc": "登录页展示「开始游戏」按钮",
+          "status": "PASS",
+          "duration_ms": 56,
+          "message": "btn_start.png 存在，置信度 1.000",
+          "screenshot": "assets/c4_s02.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 3,
+          "action": "assert_not_image",
+          "desc": "登录页不应出现主城标题",
+          "status": "PASS",
+          "duration_ms": 47,
+          "message": "title_lobby.png 不存在（最高置信度 0.374）",
+          "screenshot": "assets/c4_s03.jpg",
+          "confidence": 0.374
+        },
+        {
+          "index": 4,
+          "action": "click_image",
+          "desc": "点击「开始游戏」",
+          "status": "PASS",
+          "duration_ms": 329,
+          "message": "命中 btn_start.png，置信度 1.000，点击 (360, 928)",
+          "screenshot": "assets/c4_s04.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 5,
+          "action": "wait_image",
+          "desc": "进入新手引导界面",
+          "status": "PASS",
+          "duration_ms": 48,
+          "message": "已出现 btn_skip_guide.png，置信度 1.000，位置 (480, 998)",
+          "screenshot": "assets/c4_s05.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 6,
+          "action": "assert_not_image",
+          "desc": "登录按钮已随页面切换消失",
+          "status": "PASS",
+          "duration_ms": 47,
+          "message": "btn_start.png 不存在（最高置信度 0.273）",
+          "screenshot": "assets/c4_s06.jpg",
+          "confidence": 0.273
+        },
+        {
+          "index": 7,
+          "action": "log",
+          "desc": "日志：登录页流转校验完成，未出现误匹配",
+          "status": "PASS",
+          "duration_ms": 0,
+          "message": "登录页流转校验完成，未出现误匹配",
+          "screenshot": "",
+          "confidence": null
+        }
+      ],
+      "error": "",
+      "started_at": "2026-12-16 15:40:10"
+    },
+    {
+      "name": "返回键与取消操作校验",
+      "file": "D:\\qa-automation-tools\\game_auto_test\\scripts\\05_返回键与取消操作.yaml",
+      "description": "覆盖详情取消、确认弹窗取消、系统返回键三层回退链路，校验状态不串页",
+      "tags": [
+        "交互",
+        "异常流程"
+      ],
+      "status": "PASS",
+      "duration_ms": 3929,
+      "steps": [
+        {
+          "index": 1,
+          "action": "launch",
+          "desc": "启动应用",
+          "status": "PASS",
+          "duration_ms": 375,
+          "message": "启动应用 com.demo.starlight",
+          "screenshot": "assets/c5_s01.jpg",
+          "confidence": null
+        },
+        {
+          "index": 2,
+          "action": "click_image",
+          "desc": "点击「开始游戏」",
+          "status": "PASS",
+          "duration_ms": 333,
+          "message": "命中 btn_start.png，置信度 1.000，点击 (360, 928)",
+          "screenshot": "assets/c5_s02.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 3,
+          "action": "click_image",
+          "desc": "跳过引导进入主城",
+          "status": "PASS",
+          "duration_ms": 328,
+          "message": "命中 btn_skip_guide.png，置信度 1.000，点击 (568, 1030)",
+          "screenshot": "assets/c5_s03.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 4,
+          "action": "click_image",
+          "desc": "打开背包",
+          "status": "PASS",
+          "duration_ms": 338,
+          "message": "命中 nav_backpack.png，置信度 1.000，点击 (360, 1205)",
+          "screenshot": "assets/c5_s04.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 5,
+          "action": "click_image",
+          "desc": "打开星能药剂详情",
+          "status": "PASS",
+          "duration_ms": 345,
+          "message": "命中 item_potion.png，置信度 1.000，点击 (192, 329)",
+          "screenshot": "assets/c5_s05.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 6,
+          "action": "wait_image",
+          "desc": "详情弹层展示「使用」按钮",
+          "status": "PASS",
+          "duration_ms": 59,
+          "message": "已出现 btn_use.png，置信度 1.000，位置 (374, 1086)",
+          "screenshot": "assets/c5_s06.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 7,
+          "action": "tap",
+          "desc": "点击详情弹层「取消」（坐标 196,1147）",
+          "status": "PASS",
+          "duration_ms": 295,
+          "message": "点击坐标 (196, 1147)",
+          "screenshot": "assets/c5_s07.jpg",
+          "confidence": null
+        },
+        {
+          "index": 8,
+          "action": "assert_image",
+          "desc": "取消后回到背包界面",
+          "status": "PASS",
+          "duration_ms": 48,
+          "message": "title_backpack.png 存在，置信度 1.000",
+          "screenshot": "assets/c5_s08.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 9,
+          "action": "click_image",
+          "desc": "再次打开星能药剂详情",
+          "status": "PASS",
+          "duration_ms": 348,
+          "message": "命中 item_potion.png，置信度 1.000，点击 (192, 329)",
+          "screenshot": "assets/c5_s09.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 10,
+          "action": "click_image",
+          "desc": "点击「使用」唤起确认弹窗",
+          "status": "PASS",
+          "duration_ms": 347,
+          "message": "命中 btn_use.png，置信度 1.000，点击 (524, 1148)",
+          "screenshot": "assets/c5_s10.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 11,
+          "action": "wait_image",
+          "desc": "确认弹窗正常出现",
+          "status": "PASS",
+          "duration_ms": 51,
+          "message": "已出现 btn_confirm_use.png，置信度 1.000，位置 (106, 766)",
+          "screenshot": "assets/c5_s11.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 12,
+          "action": "tap",
+          "desc": "点击确认弹窗「取消」（坐标 490,820）",
+          "status": "PASS",
+          "duration_ms": 294,
+          "message": "点击坐标 (490, 820)",
+          "screenshot": "assets/c5_s12.jpg",
+          "confidence": null
+        },
+        {
+          "index": 13,
+          "action": "assert_image",
+          "desc": "取消后仍停留在道具详情",
+          "status": "PASS",
+          "duration_ms": 50,
+          "message": "btn_use.png 存在，置信度 1.000",
+          "screenshot": "assets/c5_s13.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 14,
+          "action": "back",
+          "desc": "按系统返回键关闭详情",
+          "status": "PASS",
+          "duration_ms": 304,
+          "message": "按下返回键",
+          "screenshot": "assets/c5_s14.jpg",
+          "confidence": null
+        },
+        {
+          "index": 15,
+          "action": "assert_image",
+          "desc": "返回键回到背包界面",
+          "status": "PASS",
+          "duration_ms": 51,
+          "message": "title_backpack.png 存在，置信度 1.000",
+          "screenshot": "assets/c5_s15.jpg",
+          "confidence": 1.0
+        },
+        {
+          "index": 16,
+          "action": "back",
+          "desc": "再次按返回键离开背包",
+          "status": "PASS",
+          "duration_ms": 305,
+          "message": "按下返回键",
+          "screenshot": "assets/c5_s16.jpg",
+          "confidence": null
+        },
+        {
+          "index": 17,
+          "action": "assert_image",
+          "desc": "最终回到主城大厅",
+          "status": "PASS",
+          "duration_ms": 46,
+          "message": "title_lobby.png 存在，置信度 1.000",
+          "screenshot": "assets/c5_s17.jpg",
+          "confidence": 1.0
+        }
+      ],
+      "error": "",
+      "started_at": "2026-12-16 15:40:11"
+    }
+  ],
+  "started_at": "2026-12-16 15:40:03",
+  "finished_at": "2026-12-16 15:40:15",
+  "duration_ms": 11488,
+  "env": {
+    "device": "演示设备 · 星旅幻想",
+    "mode": "内置模拟设备",
+    "resolution": "720 × 1280",
+    "threshold": 0.85,
+    "default_timeout": 5.0,
+    "templates": 14
+  },
+  "report_dir": "docs/demo_reports/game",
+  "report_path": "",
+  "summary": {
+    "status": "PASS",
+    "total_cases": 5,
+    "passed_cases": 5,
+    "failed_cases": 0,
+    "total_steps": 61,
+    "passed_steps": 61,
+    "failed_steps": 0,
+    "skipped_steps": 0
+  }
+}

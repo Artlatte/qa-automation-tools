@@ -1,0 +1,72 @@
+// 参考用 Jenkins 声明式流水线（Linux agent / 已安装 Python 3.11、Playwright 依赖与 JUnit 插件）
+// 与 ci/github-actions.yml 等价：单元测试 + YAML 用例 + 游戏回归/稳定性 + 软件回归/接口压测，并归档报告与 JUnit 结果。
+pipeline {
+    agent any
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+        stage('Prepare environment') {
+            steps {
+                sh '''
+                    python3 -m venv .venv
+                    . .venv/bin/activate
+                    python -m pip install --upgrade pip
+                    pip install -r requirements.txt
+                    python -m playwright install --with-deps chromium
+                '''
+            }
+        }
+        stage('Unit & YAML cases (pytest)') {
+            steps {
+                sh '''
+                    . .venv/bin/activate
+                    pytest -q --junitxml=artifacts/pytest.xml
+                '''
+            }
+        }
+        stage('GameAutoTest regression') {
+            steps {
+                sh '''
+                    . .venv/bin/activate
+                    python -m game_auto_test --cli --report-dir artifacts/game
+                '''
+            }
+        }
+        stage('GameAutoTest stability') {
+            steps {
+                sh '''
+                    . .venv/bin/activate
+                    python -m game_auto_test --stability --events 200 --seed 42 --report-dir artifacts/stability
+                '''
+            }
+        }
+        stage('SoftAutoTest regression') {
+            steps {
+                sh '''
+                    . .venv/bin/activate
+                    python -m soft_auto_test --cli --report-dir artifacts/soft
+                '''
+            }
+        }
+        stage('SoftAutoTest API load test') {
+            steps {
+                sh '''
+                    . .venv/bin/activate
+                    python -m soft_auto_test.loadtest --demo --concurrency 20 --duration 5 --report-dir artifacts/loadtest
+                '''
+            }
+        }
+    }
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'artifacts/**/junit.xml, artifacts/pytest.xml'
+            archiveArtifacts artifacts: 'artifacts/**', allowEmptyArchive: true
+        }
+    }
+}

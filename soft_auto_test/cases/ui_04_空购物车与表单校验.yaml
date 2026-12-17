@@ -1,0 +1,38 @@
+name: 空购物车与结算表单校验
+type: ui
+description: 空购物车时结算按钮禁用；手机号格式错误、收货人为空时给出明确提示，修正信息后下单成功
+tags: [异常流程, 校验, UI]
+steps:
+  - goto: "/"
+  - fill: ["#username", "admin"]
+  - fill: ["#password", "admin123"]
+  - click: "#btn-login"
+  - expect_text: ["#user-name", "admin"]
+  - click: "#btn-cart"
+  - expect_visible: "#cart-empty"
+  - expect_disabled: "#btn-checkout"
+  - screenshot: "空购物车禁用结算"
+  - click: "#btn-cart-close"
+  - expect_hidden: "#cart-panel"
+  - click: "[data-id='2'] .btn-add"
+  - expect_text: ["#cart-badge", "1"]
+  - click: "#btn-cart"
+  - expect_text: ["#cart-total", "¥129.00"]
+  - click: "#btn-checkout"
+  - expect_visible: "#checkout-modal"
+  - fill: ["#receiver", "测试用户"]
+  - fill: ["#phone", "12345"]
+  - fill: ["#address", "星云市高新区测试路 1 号"]
+  - click: "#btn-submit-order"
+  - expect_text: ["#checkout-error", "请输入正确的 11 位手机号"]
+  - screenshot: "手机号格式错误提示"
+  - fill: ["#phone", "13800138000"]
+  - fill: ["#receiver", ""]
+  - click: "#btn-submit-order"
+  - expect_text: ["#checkout-error", "收货人不能为空"]
+  - screenshot: "收货人为空提示"
+  - fill: ["#receiver", "测试用户"]
+  - click: "#btn-submit-order"
+  - expect_visible: "#order-success"
+  - expect_text: ["#order-total", "¥129.00"]
+  - screenshot: "修正信息后下单成功"

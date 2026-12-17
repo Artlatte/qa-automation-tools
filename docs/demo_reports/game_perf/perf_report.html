@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>性能采集报告 | GameAutoTest</title>
+<style>:root{--accent:#0e7490;--accent-2:#22d3ee}
+
+:root{
+  --accent:#6d5efc; --accent-2:#22d3ee; --ink:#0f172a; --muted:#64748b; --subtle:#94a3b8;
+  --line:#e3e8f2; --bg:#f2f5fb; --card:#ffffff; --ok:#10b981; --bad:#ef4444; --warn:#f59e0b;
+  --ok-bg:#ecfdf5; --bad-bg:#fef2f2; --warn-bg:#fffbeb; --code:#0b1220;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:34px 38px 30px;color:#fff;background:radial-gradient(900px 340px at 88% -20%,rgba(255,255,255,.22),transparent 60%),linear-gradient(135deg,#090e24 0%,#161a44 46%,var(--accent) 130%);box-shadow:0 22px 45px -28px rgba(15,23,42,.65)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1px);background-size:22px 22px;opacity:.32;-webkit-mask-image:linear-gradient(115deg,#000,transparent 72%);mask-image:linear-gradient(115deg,#000,transparent 72%)}
+.hero:after{content:"";position:absolute;width:320px;height:320px;right:-90px;top:-130px;border-radius:50%;background:radial-gradient(circle,var(--accent-2),transparent 68%);opacity:.35;filter:blur(8px)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:700}
+.hero h1{font-size:30px;line-height:1.28;margin:8px 0 8px;letter-spacing:.01em;font-weight:800}
+.hero .sub{color:rgba(255,255,255,.82);font-size:14px;max-width:840px;margin:0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:12px;color:#eef2ff}
+.hero .meta b{font-weight:600;color:#fff}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;box-shadow:0 10px 24px -22px rgba(15,23,42,.35);overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--accent))}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:26px;font-weight:800;line-height:1.3;margin-top:2px;color:var(--c,var(--ink));letter-spacing:.01em}
+.stat .d{font-size:11px;color:var(--subtle);margin-top:1px}
+.stat.ok{--c:var(--ok)} .stat.bad{--c:var(--bad)} .stat.warn{--c:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px -26px rgba(15,23,42,.4);margin-top:18px;overflow:hidden}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-h h2{font-size:17px;margin:0;font-weight:800;letter-spacing:.01em}
+.card-h .hint{font-size:12px;color:var(--muted)}
+.card-b{padding:20px 22px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:#047857}
+.pill.bad{background:var(--bad-bg);color:#b91c1c}
+.pill.skip{background:#f1f5f9;color:#64748b}
+.pill.warn{background:var(--warn-bg);color:#b45309}
+.pill.info{background:#eef2ff;color:#4338ca}
+.tag{display:inline-flex;align-items:center;padding:1px 8px;border-radius:6px;background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;margin-right:5px}
+.tag.ui{background:#e0f2fe;color:#0369a1}.tag.api{background:#fef3c7;color:#92400e}
+.muted{color:var(--muted)} .subtle{color:var(--subtle)}
+.mono{font-family:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace}
+.footer{text-align:center;color:var(--subtle);font-size:12px;margin-top:28px;line-height:1.8}
+.lightbox{position:fixed;inset:0;background:rgba(2,6,23,.86);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:99;padding:28px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:92vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55);background:#fff}
+.lightbox .x{position:fixed;right:22px;top:16px;color:#fff;font-size:30px;line-height:1;opacity:.8;font-family:Arial,sans-serif}
+[data-zoom]{cursor:zoom-in}
+@media (max-width:720px){.hero{padding:24px 22px}.hero h1{font-size:23px}.wrap{padding:16px 12px 40px}.card-b{padding:14px}}
+@media print{body{background:#fff}.hero{box-shadow:none}.lightbox{display:none!important}}
+
+
+.verdict{display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:18px;margin-top:18px;border:1px solid var(--line);background:#fff}
+.verdict .icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
+.verdict h3{margin:0;font-size:17px}
+.verdict p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.verdict.ok .icon{background:#d1fae5;color:#047857}.verdict.warn .icon{background:#fef3c7;color:#b45309}.verdict.bad .icon{background:#fee2e2;color:#b91c1c}
+.findings{margin-top:16px}
+.finding{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);margin-top:8px;font-size:13px}
+.finding .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.finding.ok .dot{background:#10b981}.finding.warn .dot{background:#f59e0b}.finding.bad .dot{background:#ef4444}.finding.info .dot{background:#94a3b8}
+.finding.warn{background:#fffbeb;border-color:#fde68a}.finding.bad{background:#fef2f2;border-color:#fecaca}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px;box-shadow:0 10px 24px -24px rgba(15,23,42,.35)}
+.chart.wide{grid-column:1 / -1}
+.chart-t{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px;margin-bottom:2px}
+.chart-t em{font-style:normal;color:var(--subtle);font-weight:500;font-size:11.5px}
+.chart-empty{height:160px;display:flex;align-items:center;justify-content:center;color:var(--subtle);font-size:12.5px}
+.svg-chart{width:100%;height:auto;display:block}
+.svg-chart .ax{font-size:11px;fill:#94a3b8}
+.svg-chart .thr{font-size:10.5px;fill:#b45309}
+.svg-chart .last{font-size:11.5px;font-weight:700}
+.meta-note{background:linear-gradient(160deg,#0f172a,#1e293b);color:#e2e8f0;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.meta-note .row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#cbd5e1}
+.meta-note .row b{color:#fff;font-weight:600}
+table.perf{width:100%;border-collapse:collapse;font-size:12.5px}
+table.perf th{text-align:right;font-weight:600;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);font-size:11.5px}
+table.perf td{text-align:right;padding:6px 12px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+table.perf th:first-child,table.perf td:first-child{text-align:left}
+table.perf tr.bad-row td{background:#fef2f2}
+@media (max-width:760px){.charts{grid-template-columns:1fr}}
+@media print{.chart,.chart.wide{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero" style="background:radial-gradient(900px 340px at 88% -20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,#06121f 0%,#0f2a3d 46%,#0e7490 135%)">
+    <div class="eyebrow">PERFORMANCE TEST REPORT</div>
+    <h1>游戏性能采集报告 <span style="font-weight:500;opacity:.65;font-size:18px">· 星旅幻想 Demo</span></h1>
+    <p class="sub">采集 FPS、CPU、内存与电池温度，结合阈值自动识别掉帧、内存上涨与发热风险，并导出明细 CSV 供进一步分析。</p>
+    <div class="meta"><span><b>采集场景</b> 背包页签高频切换</span><span><b>设备</b> 演示设备 · 星旅幻想</span><span><b>采样间隔</b> 1 s</span><span><b>样本数</b> 15</span><span><b>开始时间</b> 2026-12-16 15:40:00</span></div>
+  </header>
+  <section class="summary"><div class="stat ok"><div class="k">平均帧率</div><div class="v">55.1</div><div class="d">FPS</div></div><div class="stat bad"><div class="k">最低帧率</div><div class="v">26.8</div><div class="d">FPS · 严重掉帧 2 次</div></div><div class="stat warn"><div class="k">帧率抖动</div><div class="v">10.7</div><div class="d">标准差（越低越稳）</div></div><div class="stat ok"><div class="k">CPU 占用</div><div class="v">27.7%</div><div class="d">峰值 33.2%</div></div><div class="stat warn"><div class="k">峰值内存</div><div class="v">913.6 MB</div><div class="d">增长 +66.7 MB（+7.9%）</div></div><div class="stat ok"><div class="k">最高温度</div><div class="v">40.3°C</div><div class="d">电池温度</div></div></section>
+  <div class="verdict warn">
+    <div class="icon">!</div>
+    <div><h3>整体可用，存在风险项</h3><p>部分指标需要关注，建议结合场景复测并跟进优化。</p></div>
+  </div>
+  <div class="findings"><div class="finding warn"><span class="dot"></span><span>帧率偏低：平均 55.1 FPS，严重掉帧（&lt;30 FPS）2 次，最低 26.8 FPS，建议排查渲染与同屏负载。</span></div><div class="finding warn"><span class="dot"></span><span>内存持续上涨：采集期间由 846.9 MB 增至 913.6 MB（+66.7 MB / +7.9%），疑似资源未及时释放，建议延长采集并抓取内存快照对比。</span></div><div class="finding ok"><span class="dot"></span><span>CPU 占用正常：平均 27.7%，峰值 33.2%。</span></div><div class="finding ok"><span class="dot"></span><span>温控正常：电池温度最高 40.3°C。</span></div></div>
+  <div class="charts"><div class="chart wide"><div class="chart-t"><span>帧率曲线</span><em>FPS（&lt;30 红点标记为严重掉帧）</em></div><svg viewBox="0 0 1000 230" class="svg-chart" role="img" aria-label="帧率曲线"><defs><linearGradient id="g-fps" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.26"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0.01"/></linearGradient></defs><line x1="54" y1="196.0" x2="978" y2="196.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="200.0" text-anchor="end" class="ax">0</text><line x1="54" y1="151.5" x2="978" y2="151.5" stroke="#e8edf5" stroke-width="1"/><text x="44" y="155.5" text-anchor="end" class="ax">20</text><line x1="54" y1="107.0" x2="978" y2="107.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="111.0" text-anchor="end" class="ax">40</text><line x1="54" y1="62.5" x2="978" y2="62.5" stroke="#e8edf5" stroke-width="1"/><text x="44" y="66.5" text-anchor="end" class="ax">60</text><line x1="54" y1="18.0" x2="978" y2="18.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="22.0" text-anchor="end" class="ax">80</text><text x="54.0" y="220" text-anchor="start" class="ax">0s</text><text x="516.0" y="220" text-anchor="middle" class="ax">7s</text><text x="978.0" y="220" text-anchor="end" class="ax">14s</text><line x1="54" y1="129.2" x2="978" y2="129.2" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="6 5" opacity="0.9"/><text x="972" y="123.2" text-anchor="end" class="thr">严重掉帧线 30 FPS</text><polygon points="54,196 54.0,64.5 120.0,65.4 186.0,64.3 252.0,63.2 318.0,64.7 384.0,136.4 450.0,63.4 516.0,65.4 582.0,62.9 648.0,63.8 714.0,63.6 780.0,132.4 846.0,62.9 912.0,64.5 978.0,64.7 978,196" fill="url(#g-fps)"/><polyline points="54.0,64.5 120.0,65.4 186.0,64.3 252.0,63.2 318.0,64.7 384.0,136.4 450.0,63.4 516.0,65.4 582.0,62.9 648.0,63.8 714.0,63.6 780.0,132.4 846.0,62.9 912.0,64.5 978.0,64.7" fill="none" stroke="#6366f1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54.0" cy="64.5" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="120.0" cy="65.4" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="186.0" cy="64.3" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="252.0" cy="63.2" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="318.0" cy="64.7" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="384.0" cy="136.4" r="3.4" fill="#ef4444" stroke="#ef4444" stroke-width="2"/><circle cx="450.0" cy="63.4" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="516.0" cy="65.4" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="582.0" cy="62.9" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="648.0" cy="63.8" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="714.0" cy="63.6" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="780.0" cy="132.4" r="3.4" fill="#ef4444" stroke="#ef4444" stroke-width="2"/><circle cx="846.0" cy="62.9" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="912.0" cy="64.5" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><circle cx="978.0" cy="64.7" r="3.4" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><text x="974.0" y="55.7" text-anchor="end" class="last" fill="#6366f1">59</text></svg></div><div class="chart"><div class="chart-t"><span>CPU 占用</span><em>%</em></div><svg viewBox="0 0 1000 230" class="svg-chart" role="img" aria-label="CPU 占用"><defs><linearGradient id="g-cpu" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.26"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.01"/></linearGradient></defs><line x1="54" y1="196.0" x2="978" y2="196.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="200.0" text-anchor="end" class="ax">0</text><line x1="54" y1="151.5" x2="978" y2="151.5" stroke="#e8edf5" stroke-width="1"/><text x="44" y="155.5" text-anchor="end" class="ax">20</text><line x1="54" y1="107.0" x2="978" y2="107.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="111.0" text-anchor="end" class="ax">40</text><line x1="54" y1="62.5" x2="978" y2="62.5" stroke="#e8edf5" stroke-width="1"/><text x="44" y="66.5" text-anchor="end" class="ax">60</text><line x1="54" y1="18.0" x2="978" y2="18.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="22.0" text-anchor="end" class="ax">80</text><text x="54.0" y="220" text-anchor="start" class="ax">0s</text><text x="516.0" y="220" text-anchor="middle" class="ax">7s</text><text x="978.0" y="220" text-anchor="end" class="ax">14s</text><polygon points="54,196 54.0,136.8 120.0,129.9 186.0,122.1 252.0,124.1 318.0,122.8 384.0,129.9 450.0,128.4 516.0,135.7 582.0,146.6 648.0,148.8 714.0,143.0 780.0,144.8 846.0,138.2 912.0,139.9 978.0,125.9 978,196" fill="url(#g-cpu)"/><polyline points="54.0,136.8 120.0,129.9 186.0,122.1 252.0,124.1 318.0,122.8 384.0,129.9 450.0,128.4 516.0,135.7 582.0,146.6 648.0,148.8 714.0,143.0 780.0,144.8 846.0,138.2 912.0,139.9 978.0,125.9" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54.0" cy="136.8" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="120.0" cy="129.9" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="186.0" cy="122.1" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="252.0" cy="124.1" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="318.0" cy="122.8" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="384.0" cy="129.9" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="450.0" cy="128.4" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="516.0" cy="135.7" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="582.0" cy="146.6" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="648.0" cy="148.8" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="714.0" cy="143.0" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="780.0" cy="144.8" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="846.0" cy="138.2" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="912.0" cy="139.9" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="978.0" cy="125.9" r="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="974.0" y="116.9" text-anchor="end" class="last" fill="#f59e0b">31.5</text></svg></div><div class="chart"><div class="chart-t"><span>内存占用</span><em>MB（PSS）</em></div><svg viewBox="0 0 1000 230" class="svg-chart" role="img" aria-label="内存占用"><defs><linearGradient id="g-mem_mb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981" stop-opacity="0.26"/><stop offset="100%" stop-color="#10b981" stop-opacity="0.01"/></linearGradient></defs><line x1="54" y1="196.0" x2="978" y2="196.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="200.0" text-anchor="end" class="ax">810</text><line x1="54" y1="151.5" x2="978" y2="151.5" stroke="#e8edf5" stroke-width="1"/><text x="44" y="155.5" text-anchor="end" class="ax">842</text><line x1="54" y1="107.0" x2="978" y2="107.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="111.0" text-anchor="end" class="ax">875</text><line x1="54" y1="62.5" x2="978" y2="62.5" stroke="#e8edf5" stroke-width="1"/><text x="44" y="66.5" text-anchor="end" class="ax">908</text><line x1="54" y1="18.0" x2="978" y2="18.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="22.0" text-anchor="end" class="ax">940</text><text x="54.0" y="220" text-anchor="start" class="ax">0s</text><text x="516.0" y="220" text-anchor="middle" class="ax">7s</text><text x="978.0" y="220" text-anchor="end" class="ax">14s</text><polygon points="54,196 54.0,145.5 120.0,144.7 186.0,136.0 252.0,126.4 318.0,125.6 384.0,115.4 450.0,105.9 516.0,104.4 582.0,92.8 648.0,88.7 714.0,80.7 780.0,73.5 846.0,67.2 912.0,65.8 978.0,54.1 978,196" fill="url(#g-mem_mb)"/><polyline points="54.0,145.5 120.0,144.7 186.0,136.0 252.0,126.4 318.0,125.6 384.0,115.4 450.0,105.9 516.0,104.4 582.0,92.8 648.0,88.7 714.0,80.7 780.0,73.5 846.0,67.2 912.0,65.8 978.0,54.1" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54.0" cy="145.5" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="120.0" cy="144.7" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="186.0" cy="136.0" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="252.0" cy="126.4" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="318.0" cy="125.6" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="384.0" cy="115.4" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="450.0" cy="105.9" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="516.0" cy="104.4" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="582.0" cy="92.8" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="648.0" cy="88.7" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="714.0" cy="80.7" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="780.0" cy="73.5" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="846.0" cy="67.2" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="912.0" cy="65.8" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><circle cx="978.0" cy="54.1" r="3.4" fill="#ffffff" stroke="#10b981" stroke-width="2"/><text x="974.0" y="45.1" text-anchor="end" class="last" fill="#10b981">914</text></svg></div><div class="chart"><div class="chart-t"><span>电池温度</span><em>°C</em></div><svg viewBox="0 0 1000 230" class="svg-chart" role="img" aria-label="电池温度"><defs><linearGradient id="g-temp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.26"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0.01"/></linearGradient></defs><line x1="54" y1="196.0" x2="978" y2="196.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="200.0" text-anchor="end" class="ax">34</text><line x1="54" y1="151.5" x2="978" y2="151.5" stroke="#e8edf5" stroke-width="1"/><text x="44" y="155.5" text-anchor="end" class="ax">36</text><line x1="54" y1="107.0" x2="978" y2="107.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="111.0" text-anchor="end" class="ax">38</text><line x1="54" y1="62.5" x2="978" y2="62.5" stroke="#e8edf5" stroke-width="1"/><text x="44" y="66.5" text-anchor="end" class="ax">40</text><line x1="54" y1="18.0" x2="978" y2="18.0" stroke="#e8edf5" stroke-width="1"/><text x="44" y="22.0" text-anchor="end" class="ax">42</text><text x="54.0" y="220" text-anchor="start" class="ax">0s</text><text x="516.0" y="220" text-anchor="middle" class="ax">7s</text><text x="978.0" y="220" text-anchor="end" class="ax">14s</text><polygon points="54,196 54.0,164.9 120.0,156.0 186.0,144.8 252.0,138.1 318.0,131.5 384.0,127.0 450.0,118.1 516.0,109.2 582.0,98.1 648.0,89.2 714.0,84.8 780.0,75.9 846.0,71.4 912.0,60.3 978.0,55.8 978,196" fill="url(#g-temp)"/><polyline points="54.0,164.9 120.0,156.0 186.0,144.8 252.0,138.1 318.0,131.5 384.0,127.0 450.0,118.1 516.0,109.2 582.0,98.1 648.0,89.2 714.0,84.8 780.0,75.9 846.0,71.4 912.0,60.3 978.0,55.8" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54.0" cy="164.9" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="120.0" cy="156.0" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="186.0" cy="144.8" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="252.0" cy="138.1" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="318.0" cy="131.5" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="384.0" cy="127.0" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="450.0" cy="118.1" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="516.0" cy="109.2" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="582.0" cy="98.1" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="648.0" cy="89.2" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="714.0" cy="84.8" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="780.0" cy="75.9" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="846.0" cy="71.4" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="912.0" cy="60.3" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><circle cx="978.0" cy="55.8" r="3.4" fill="#ffffff" stroke="#ef4444" stroke-width="2"/><text x="974.0" y="46.8" text-anchor="end" class="last" fill="#ef4444">40.3</text></svg></div>
+    <div class="meta-note">
+      <div class="row"><span>采集场景</span><b>背包页签高频切换</b></div>
+      <div class="row"><span>运行设备</span><b>演示设备 · 星旅幻想</b></div>
+      <div class="row"><span>数据来源</span><b>内置模拟设备（仿真数据）</b></div>
+      <div class="row"><span>采样间隔</span><b>1 秒</b></div>
+      <div class="row"><span>样本数量</span><b>15 个</b></div>
+      <div class="row"><span>采集时间</span><b>2026-12-16 15:40:00</b></div>
+    </div></div>
+  
+<section class="card">
+  <div class="card-h"><h2>采样明细</h2><span class="hint">共 15 条采样 · FPS 低于 30 的行已高亮</span></div>
+  <div class="card-b" style="padding-top:6px;overflow-x:auto">
+    <table class="perf"><thead><tr><th>#</th><th>时间</th><th>FPS</th><th>CPU</th><th>内存 (MB)</th><th>电池温度</th></tr></thead>
+    <tbody><tr class=""><td>1</td><td>0.0s</td><td>59.1</td><td>26.6%</td><td>846.9</td><td>35.4°C</td></tr><tr class=""><td>2</td><td>1.0s</td><td>58.7</td><td>29.7%</td><td>847.5</td><td>35.8°C</td></tr><tr class=""><td>3</td><td>2.0s</td><td>59.2</td><td>33.2%</td><td>853.8</td><td>36.3°C</td></tr><tr class=""><td>4</td><td>3.0s</td><td>59.7</td><td>32.3%</td><td>860.8</td><td>36.6°C</td></tr><tr class=""><td>5</td><td>4.0s</td><td>59.0</td><td>32.9%</td><td>861.4</td><td>36.9°C</td></tr><tr class="bad-row"><td>6</td><td>5.0s</td><td>26.8</td><td>29.7%</td><td>868.9</td><td>37.1°C</td></tr><tr class=""><td>7</td><td>6.0s</td><td>59.6</td><td>30.4%</td><td>875.8</td><td>37.5°C</td></tr><tr class=""><td>8</td><td>7.0s</td><td>58.7</td><td>27.1%</td><td>876.9</td><td>37.9°C</td></tr><tr class=""><td>9</td><td>8.0s</td><td>59.8</td><td>22.2%</td><td>885.4</td><td>38.4°C</td></tr><tr class=""><td>10</td><td>9.0s</td><td>59.4</td><td>21.2%</td><td>888.4</td><td>38.8°C</td></tr><tr class=""><td>11</td><td>10.0s</td><td>59.5</td><td>23.8%</td><td>894.2</td><td>39.0°C</td></tr><tr class="bad-row"><td>12</td><td>11.0s</td><td>28.6</td><td>23.0%</td><td>899.5</td><td>39.4°C</td></tr><tr class=""><td>13</td><td>12.0s</td><td>59.8</td><td>26.0%</td><td>904.1</td><td>39.6°C</td></tr><tr class=""><td>14</td><td>13.0s</td><td>59.1</td><td>25.2%</td><td>905.1</td><td>40.1°C</td></tr><tr class=""><td>15</td><td>14.0s</td><td>59.0</td><td>31.5%</td><td>913.6</td><td>40.3°C</td></tr></tbody></table>
+  </div>
+</section>
+  <div class="footer">由 GameAutoTest v1.1 性能模块生成 · 2026-12-16 15:41:10<br>数据文件：perf_samples.csv</div>
+</div>
+<div class="lightbox" id="lightbox"><span class="x">×</span><img alt="预览"></div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'); if(!lb) return;
+  var img=lb.querySelector('img');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-zoom]');
+    if(t){ img.src=t.getAttribute('data-zoom')||t.getAttribute('src'); lb.classList.add('open'); }
+    else if(e.target===lb||e.target.classList.contains('x')){ lb.classList.remove('open'); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>

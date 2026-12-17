@@ -1,0 +1,19 @@
+name: 登录校验与退出登录
+type: ui
+description: 错误密码给出明确提示，正确账号登录成功并展示用户名，退出后回到登录页
+tags: [冒烟, 登录, UI]
+steps:
+  - goto: "/"
+  - fill: ["#username", "admin"]
+  - fill: ["#password", "wrong-password"]
+  - click: "#btn-login"
+  - expect_text: ["#login-error", "用户名或密码错误"]
+  - screenshot: "登录失败提示"
+  - fill: ["#password", "admin123"]
+  - click: "#btn-login"
+  - expect_text: ["#user-name", "admin"]
+  - expect_visible: "#btn-cart"
+  - screenshot: "登录成功进入商城"
+  - click: "#btn-logout"
+  - expect_visible: "#username"
+  - expect_hidden: "#app-view"

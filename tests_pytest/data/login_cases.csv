@@ -1,0 +1,7 @@
+﻿username,password,expected_status,expected_error
+admin,admin123,200,
+admin,wrong-password,401,用户名或密码错误
+admin,,400,请输入用户名和密码
+,admin123,400,请输入用户名和密码
+tester,123456,200,
+nobody,123456,401,用户名或密码错误

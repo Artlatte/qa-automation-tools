@@ -1,0 +1,54 @@
+name: 返回键与取消操作校验
+description: 覆盖详情取消、确认弹窗取消、系统返回键三层回退链路，校验状态不串页
+app: com.demo.starlight
+tags: [交互, 异常流程]
+steps:
+  - action: launch
+  - action: click_image
+    image: btn_start.png
+    desc: 点击「开始游戏」
+  - action: click_image
+    image: btn_skip_guide.png
+    desc: 跳过引导进入主城
+  - action: click_image
+    image: nav_backpack.png
+    desc: 打开背包
+  - action: click_image
+    image: item_potion.png
+    desc: 打开星能药剂详情
+  - action: wait_image
+    image: btn_use.png
+    desc: 详情弹层展示「使用」按钮
+  - action: tap
+    x: 196
+    y: 1147
+    desc: 点击详情弹层「取消」（坐标 196,1147）
+  - action: assert_image
+    image: title_backpack.png
+    desc: 取消后回到背包界面
+  - action: click_image
+    image: item_potion.png
+    desc: 再次打开星能药剂详情
+  - action: click_image
+    image: btn_use.png
+    desc: 点击「使用」唤起确认弹窗
+  - action: wait_image
+    image: btn_confirm_use.png
+    desc: 确认弹窗正常出现
+  - action: tap
+    x: 490
+    y: 820
+    desc: 点击确认弹窗「取消」（坐标 490,820）
+  - action: assert_image
+    image: btn_use.png
+    desc: 取消后仍停留在道具详情
+  - action: back
+    desc: 按系统返回键关闭详情
+  - action: assert_image
+    image: title_backpack.png
+    desc: 返回键回到背包界面
+  - action: back
+    desc: 再次按返回键离开背包
+  - action: assert_image
+    image: title_lobby.png
+    desc: 最终回到主城大厅

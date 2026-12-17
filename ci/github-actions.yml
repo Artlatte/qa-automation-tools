@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Unit tests + YAML cases + data-driven (pytest)
+        run: pytest -q --junitxml=artifacts/pytest.xml
+
+      - name: Game regression (CLI, demo device)
+        run: python -m game_auto_test --cli --report-dir artifacts/game
+
+      - name: Game stability / Monkey (CLI, demo device)
+        run: python -m game_auto_test --stability --events 200 --seed 42 --report-dir artifacts/stability
+
+      - name: Software regression (CLI, demo site, headless)
+        run: python -m soft_auto_test --cli --report-dir artifacts/soft
+
+      - name: API load test (CLI, demo site)
+        run: python -m soft_auto_test.loadtest --demo --concurrency 20 --duration 5 --report-dir artifacts/loadtest
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-test-reports
+          path: artifacts/
+          if-no-files-found: warn

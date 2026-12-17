@@ -1,0 +1,23 @@
+name: 登录页流转与反向校验
+description: 校验登录页初始状态、点击开始后的界面切换，以及不存在的元素不会误命中
+app: com.demo.starlight
+tags: [冒烟, 反向校验]
+steps:
+  - action: launch
+  - action: assert_image
+    image: btn_start.png
+    desc: 登录页展示「开始游戏」按钮
+  - action: assert_not_image
+    image: title_lobby.png
+    desc: 登录页不应出现主城标题
+  - action: click_image
+    image: btn_start.png
+    desc: 点击「开始游戏」
+  - action: wait_image
+    image: btn_skip_guide.png
+    desc: 进入新手引导界面
+  - action: assert_not_image
+    image: btn_start.png
+    desc: 登录按钮已随页面切换消失
+  - action: log
+    message: 登录页流转校验完成，未出现误匹配

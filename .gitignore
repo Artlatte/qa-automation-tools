@@ -1,0 +1,37 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- 安装缓存 / 临时目录 ----------
+.pip-cache/
+.tmp/
+
+# ---------- Playwright / 浏览器 ----------
+.browsers/
+playwright-report/
+test-results/
+
+# ---------- 运行产物（临时报告与截图） ----------
+game_auto_test/reports/*
+!game_auto_test/reports/.gitkeep
+soft_auto_test/reports/*
+!soft_auto_test/reports/.gitkeep
+latest.html
+latest_perf.html
+
+# ---------- IDE / 系统 ----------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 测试产物 ----------
+tests_pytest/_output/
+soft_auto_test/reports/.runtime/
