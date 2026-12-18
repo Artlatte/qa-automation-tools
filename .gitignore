@@ -17,6 +17,12 @@ venv/
 playwright-report/
 test-results/
 
+# ---------- 本地详细说明 / 图片 / 示例报告（不纳入仓库） ----------
+docs/
+README_详细说明.md
+game_auto_test/README_详细说明.md
+soft_auto_test/README_详细说明.md
+
 # ---------- 运行产物（临时报告与截图） ----------
 game_auto_test/reports/*
 !game_auto_test/reports/.gitkeep
